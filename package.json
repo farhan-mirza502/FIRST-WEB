@@ -1,0 +1,5 @@
+{
+  "name": "jeeja-saala-momos",
+  "private": true,
+  "dependencies": {"redis": "4.7.0"}
+}
