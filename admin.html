@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Jeeja Saala – Owner Panel</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Jeeja Saala | Owner Dashboard</title>
 <style>
 :root{--ink:#121212;--card:#1d1d1d;--line:#333;--gold:#F7B500;--mut:#aaa;--g:#2fbf71;--r:#e5484d}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ink);color:#fff;padding-bottom:40px}
@@ -20,37 +20,189 @@ h1{font-size:17px;color:var(--gold)}.dot{display:inline-block;width:9px;height:9
 h2{font-size:15px;margin:20px 0 8px;color:var(--gold)}.row{display:grid;grid-template-columns:1fr 54px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}.bar{height:8px;border-radius:9px;background:var(--gold);min-width:2px}.row small{color:var(--mut);display:block}
 select{font:inherit;padding:10px;border-radius:10px;background:var(--card);color:#fff;border:1.5px solid var(--line)}
 .empty{text-align:center;color:var(--mut);padding:30px 0}details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
+
+.dashboard-intro{padding:18px 2px 2px;display:grid;gap:4px}.dashboard-intro span{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800}.dashboard-intro b{font-size:19px;letter-spacing:-.4px}.dashboard-intro small{font-size:11px;color:var(--mut)}
+/* ===== OWNER PANEL — PREMIUM ADMIN UI (original black / gold palette) ===== */
+:root{
+  --ink:#101010;--card:#1b1b1b;--line:#303030;--gold:#F7B500;
+  --mut:#a9a9a9;--g:#2fbf71;--r:#e5484d;
+  --gold-soft:rgba(247,181,0,.12);--radius:18px;
+  --panel-shadow:0 12px 32px rgba(0,0,0,.22);
+}
+*{ -webkit-tap-highlight-color:transparent }
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 420px at 100% -10%,rgba(247,181,0,.075),transparent 60%),
+    linear-gradient(180deg,#101010 0%,#141414 55%,#101010 100%);
+  color:#f7f7f7;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:.05px;padding-bottom:calc(48px + env(safe-area-inset-bottom))
+}
+.wrap{max-width:980px;padding-inline:18px}
+header{
+  background:rgba(10,10,10,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(247,181,0,.48);
+  box-shadow:0 8px 30px rgba(0,0,0,.2)
+}
+header .wrap{height:70px;gap:12px}
+h1{font-size:16px;font-weight:800;letter-spacing:.15px;color:var(--gold)}
+#live{display:inline-flex;align-items:center;gap:5px;margin-left:7px;font-weight:600}
+.dot{width:8px;height:8px;box-shadow:0 0 0 4px rgba(47,191,113,.12)}
+.dot.off{box-shadow:0 0 0 4px rgba(229,72,77,.12)}
+.btn{
+  border-radius:12px;padding:11px 16px;font-size:12px;font-weight:800;
+  letter-spacing:.12px;transition:transform .16s,filter .16s,background .16s;
+  box-shadow:0 5px 14px rgba(0,0,0,.12)
+}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.07)}
+.btn.g{background:#218e53;color:#fff}
+.btn.d{background:#292929;color:#f0f0f0;border:1px solid #3a3a3a;box-shadow:none}
+.btn.r{background:rgba(229,72,77,.08);color:#ff777b;border:1px solid rgba(229,72,77,.45);box-shadow:none}
+.tabs{
+  position:sticky;top:70px;z-index:4;display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;margin:18px 0 16px;padding:7px;border:1px solid #2b2b2b;
+  border-radius:16px;background:rgba(20,20,20,.94);backdrop-filter:blur(12px)
+}
+.tab{
+  padding:12px 14px;border-radius:11px;background:transparent;
+  border:1px solid transparent;color:#aaa;font-size:12px;font-weight:800;
+  transition:all .2s
+}
+.tab.on{background:var(--gold);color:#111;border-color:var(--gold);box-shadow:0 6px 18px rgba(247,181,0,.16)}
+.login{
+  width:min(390px,calc(100% - 28px));margin:clamp(90px,20vh,190px) auto;
+  padding:30px 24px;border:1px solid rgba(247,181,0,.25);
+  border-radius:24px;background:linear-gradient(145deg,#202020,#171717);
+  box-shadow:0 24px 70px rgba(0,0,0,.38)
+}
+.login h1{font-size:25px!important;letter-spacing:-.5px}
+.login input{
+  border-radius:13px;background:#111;border-color:#3a3a3a;
+  min-height:56px;outline:none;transition:border-color .2s,box-shadow .2s
+}
+.login input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(247,181,0,.12)}
+.login .btn{min-height:48px;font-size:14px}
+.o{
+  position:relative;background:linear-gradient(145deg,#202020,#191919);
+  border:1px solid #303030;border-radius:19px;padding:17px;margin-bottom:13px;
+  box-shadow:0 9px 24px rgba(0,0,0,.15);overflow:hidden;
+  transition:border-color .2s,transform .2s,box-shadow .2s
+}
+.o.first{
+  border-color:rgba(247,181,0,.75);
+  box-shadow:0 0 0 1px rgba(247,181,0,.13),0 12px 30px rgba(0,0,0,.22)
+}
+.o.first:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.o .top{align-items:flex-start;margin-bottom:9px}
+.no{font-size:clamp(38px,9vw,48px);letter-spacing:-1.5px;color:var(--gold);font-weight:900}
+.tag{display:inline-flex;align-items:center;min-height:25px;padding:5px 10px;font-size:10px;letter-spacing:.65px}
+.tag.nx{background:var(--gold);color:#111}
+.tag.pr{background:#24518c;color:#dceaff}
+.tag.rd{background:#185b37;color:#b8ffd6}
+.who{font-size:12px;line-height:1.65;color:#aaa}
+.o .who b{font-size:14px}
+.ln{gap:12px;padding:9px 0;font-size:13px;border-top:1px solid #303030}
+.ln small{font-size:11px}
+.o .ln:last-of-type{font-size:17px!important;color:#fff}
+.warn{
+  border:1px solid rgba(247,181,0,.16);border-radius:11px;
+  padding:10px 12px;margin:10px 0;font-size:11px;line-height:1.55;
+  background:rgba(247,181,0,.09);color:#f4d78b
+}
+.warn.ok{background:rgba(47,191,113,.1);border-color:rgba(47,191,113,.22);color:#9ef0c1}
+.acts{gap:8px;margin-top:13px}
+.acts .btn{min-height:43px;min-width:0;font-size:11px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.st{
+  border:1px solid #303030;border-radius:16px;padding:15px 10px;
+  background:linear-gradient(145deg,#202020,#191919);box-shadow:var(--panel-shadow)
+}
+.st b{font-size:clamp(19px,5vw,25px);letter-spacing:-.5px}
+.st small{display:block;font-size:10px;letter-spacing:.5px;text-transform:uppercase;margin-top:3px}
+h2{font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:25px 0 12px;color:var(--gold)}
+.row{grid-template-columns:1fr 54px;gap:12px;margin:10px 0;font-size:12px}
+.row small{font-size:10px;margin:3px 0 5px}
+.bar{height:7px;border-radius:20px;background:linear-gradient(90deg,#d99b00,#ffd34d);box-shadow:0 0 12px rgba(247,181,0,.12)}
+select{
+  min-height:43px;border-radius:12px;background:#1c1c1c;border-color:#393939;
+  color:#fff;font-size:12px;font-weight:700;outline:none
+}
+select:focus{border-color:var(--gold)}
+.empty{
+  padding:38px 16px;border:1px dashed #393939;border-radius:16px;
+  color:#aaa;background:rgba(255,255,255,.018);font-size:13px
+}
+details{
+  padding:13px 15px;border:1px solid #303030;border-radius:15px;
+  background:#191919;margin:16px 0
+}
+summary{font-size:12px;font-weight:700;color:#d0d0d0;padding:3px}
+#done{padding-top:10px}
+#h>div:first-child{gap:10px}
+#csv{min-height:43px}
+#stats{padding-bottom:25px}
+@media(min-width:700px){
+  .wrap{padding-inline:24px}
+  #queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  #queue .o{margin:0}
+  #queue .o.first{grid-column:1/-1}
+  #done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #done .o{margin:0}
+}
+@media(max-width:520px){
+  header .wrap{height:64px;padding-inline:12px}
+  h1{font-size:14px}
+  header .btn{padding:8px 10px;font-size:10px}
+  .wrap{padding-inline:13px}
+  .tabs{top:64px}
+  .o{padding:14px;border-radius:16px}
+  .acts{display:grid;grid-template-columns:1fr 1fr}
+  .acts .btn{width:100%;padding:10px 7px;font-size:10px}
+  .acts .btn.r{grid-column:1/-1}
+  .cards{gap:7px}
+  .st{padding:13px 5px}
+  .st small{font-size:9px}
+  #h>div:first-child{align-items:stretch!important}
+  #days{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style></head><body>
-<div class="login" id="login"><h1 style="font-size:24px">🥟 Owner Panel</h1><p style="color:var(--mut);margin-top:6px">Jeeja Saala Momos</p>
+<div class="login" id="login"><h1 style="font-size:24px">🥟 Owner Dashboard</h1><p style="color:var(--mut);margin-top:6px">Jeeja Saala Momos</p>
 <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN"><button class="btn" id="go" style="width:100%">Login</button><p id="lerr" style="color:var(--r);margin-top:10px"></p></div>
 <div id="app" hidden>
 <header><div class="wrap"><h1>🥟 Orders <span id="live" style="font-size:12px;color:var(--mut)"><i class="dot"></i>live</span></h1><div><button class="btn d" id="snd" style="padding:8px 12px">🔔 Sound ON</button> <button class="btn d" id="out" style="padding:8px 12px">Logout</button></div></div></header>
 <div class="wrap">
-<div class="tabs"><button class="tab on" data-v="q">📋 Live Queue</button><button class="tab" data-v="h">📊 History</button></div>
-<section id="q"><div id="queue"></div><details><summary id="doneS">Aaj ke complete orders</summary><div id="done" style="margin-top:10px"></div></details></section>
+<div class="dashboard-intro"><span>STORE OPERATIONS</span><b>Today at a glance</b><small>Manage incoming orders and track your sales.</small></div>
+<div class="tabs"><button class="tab on" data-v="q">📋 Live Orders</button><button class="tab" data-v="h">📊 Sales &amp; Insights</button></div>
+<section id="q"><div id="queue"></div><details><summary id="doneS">Completed orders today</summary><div id="done" style="margin-top:10px"></div></details></section>
 <section id="h" hidden><div style="display:flex;gap:8px;align-items:center"><select id="days"><option value="1">Aaj</option><option value="7" selected>7 din</option><option value="30">30 din</option><option value="90">90 din</option></select><button class="btn d" id="csv">⬇️ CSV</button></div><div id="stats"></div></section>
 </div></div>
 <script>
 const $=s=>document.querySelector(s);let PIN=sessionStorage.getItem('pin')||'',DATA=null,seen=null,sound=true,timer=null,HIST=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(p,body){const r=await fetch(p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','x-admin-pin':PIN},body:body?JSON.stringify(body):undefined});
- if(r.status===401||r.status===429){logout(r.status===429?'Bahut galat try, 10 min baad aao':'Galat PIN');throw 0}if(!r.ok)throw new Error(r.status);return r.json()}
+ if(r.status===401||r.status===429){logout(r.status===429?'Too many attempts. Try again in 10 minutes.':'Incorrect PIN');throw 0}if(!r.ok)throw new Error(r.status);return r.json()}
 function logout(m){sessionStorage.removeItem('pin');PIN='';clearInterval(timer);$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=m||''}
 function beep(){if(!sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.3,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
 const hm=t=>new Date(t+19800000).toISOString().slice(11,16);
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'abhi':m+' min pehle'};
-function card(o,i){const nx={new:['👨‍🍳 Banana shuru','preparing'],preparing:['✅ Ready hai','ready'],ready:['🤝 Customer ko diya','done']}[o.status];
+function card(o,i){const nx={new:['👨‍🍳 Start preparing','preparing'],preparing:['✅ Ready hai','ready'],ready:['🤝 Customer ko diya','done']}[o.status];
  const tg={new:'<span class="tag nx">NEW</span>',preparing:'<span class="tag pr">BAN RAHA HAI</span>',ready:'<span class="tag rd">READY</span>'}[o.status]||`<span class="tag">${esc(o.status)}</span>`;
  return `<div class="o ${i===0&&o.status!=='done'&&o.status!=='cancelled'?'first':''}" data-no="${o.no}" data-date="${o.date}"><div class="top"><div class="no">${o.no}</div><div style="text-align:right">${tg}<div class="who">#${i+1} line · ${hm(o.ts)} · ${ago(o.ts)}</div></div></div>
  <div class="who"><b style="color:#fff">${esc(o.name)}</b>${o.phone?' · '+esc(o.phone):''} · aayega: ${esc(o.eta)}</div>
  ${o.lines.map(l=>`<div class="ln"><span>${esc(l.line)} <small style="color:var(--mut)">(${esc(l.label)})</small> × <b>${l.qty}</b></span><span>₹${l.qty*l.price}</span></div>`).join('')}
  <div class="ln" style="font-weight:800;font-size:18px"><span>Total</span><span>₹${o.total}</span></div>${o.note?`<div class="warn">📝 ${esc(o.note)}</div>`:''}
  <div class="warn ${o.paid?'ok':''}">${o.paid?'✅ Payment mil gaya':'💰 PhonePe mein check karo: ₹'+o.total+' · UTR '+esc(o.utr)}</div>
- <div class="acts">${o.paid?'':'<button class="btn g" data-a="paid">💰 Payment mila</button>'}${nx?`<button class="btn" data-a="${nx[1]}">${nx[0]}</button>`:''}${o.status!=='done'&&o.status!=='cancelled'?'<button class="btn r" data-a="cancelled">Cancel</button>':''}</div></div>`}
+ <div class="acts">${o.paid?'':'<button class="btn g" data-a="paid">💰 Payment received</button>'}${nx?`<button class="btn" data-a="${nx[1]}">${nx[0]}</button>`:''}${o.status!=='done'&&o.status!=='cancelled'?'<button class="btn r" data-a="cancelled">Cancel</button>':''}</div></div>`}
 function renderQ(){const all=DATA.orders.filter(o=>o.date===DATA.today),act=all.filter(o=>['new','preparing','ready'].includes(o.status)),dn=all.filter(o=>!['new','preparing','ready'].includes(o.status)).reverse();
- $('#queue').innerHTML=act.length?act.map(card).join(''):'<div class="empty">Koi pending order nahi 🙂</div>';
- $('#done').innerHTML=dn.map(o=>card(o,0).replace('first','')).join('')||'<div class="empty">Abhi kuch nahi</div>';
- $('#doneS').textContent=`Aaj ke complete orders (${dn.length})`;document.title=(act.length?`(${act.length}) `:'')+'Jeeja Saala – Owner Panel'}
+ $('#queue').innerHTML=act.length?act.map(card).join(''):'<div class="empty">No pending orders right now.</div>';
+ $('#done').innerHTML=dn.map(o=>card(o,0).replace('first','')).join('')||'<div class="empty">No completed orders yet.</div>';
+ $('#doneS').textContent=`Completed orders today (${dn.length})`;document.title=(act.length?`(${act.length}) `:'')+'Jeeja Saala – Owner Panel'}
 async function load(){try{DATA=await api('/api/orders?days=1');$('#live .dot').classList.remove('off');
  const ids=new Set(DATA.orders.filter(o=>o.status==='new').map(o=>o.date+o.no));if(seen&&[...ids].some(x=>!seen.has(x)))beep();seen=ids;renderQ()}catch(e){if(e!==0)$('#live .dot').classList.add('off')}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.o'),a=b.dataset.a;
