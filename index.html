@@ -6,9 +6,13 @@
 <title>Jeeja Saala Momos &amp; Coffee | Nehru Nagar, Ghaziabad</title>
 <meta name="description" content="Jeeja Saala Momos &amp; Coffee, Nehru Nagar Ghaziabad. Steam momos, Kurkure momos, cold &amp; hot coffee. Online order karo, UPI se pay karo, order number lo aur bina wait ke pickup karo.">
 <meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="Jeeja Saala Momos &amp; Coffee">
 <meta property="og:description" content="Steam &amp; Kurkure momos, cold &amp; hot coffee. Order karo, pay karo, pickup karo. Nehru Nagar, Ghaziabad.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -292,6 +296,237 @@ footer{background:linear-gradient(180deg,#1c1c1c,#0b0b0b)}
 .sheet{animation:sheet .5s var(--ease)}@keyframes sheet{from{transform:translateY(70px) scale(.97);opacity:0}}
 .token .no{animation:tok .9s var(--ease)}@keyframes tok{from{transform:scale(.55);opacity:0}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
+
+/* ===== PREMIUM BRAND EXPERIENCE — palette intentionally unchanged ===== */
+:root{
+  --gold-soft:rgba(247,181,0,.12);
+  --cream-deep:#fff1c2;
+  --glass:rgba(255,255,255,.075);
+  --ease-premium:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-padding-top:104px}
+body{background:var(--cream);overflow-x:hidden}
+.wrap{width:min(1180px,calc(100% - 40px))}
+header.top{
+  background:rgba(18,18,18,.94);
+  border-bottom:1px solid rgba(247,181,0,.55);
+  box-shadow:0 8px 28px rgba(0,0,0,.12);
+}
+.top .wrap{height:72px}
+.brand{gap:13px}
+.brand .logo{
+  width:46px;height:46px;font-size:24px;
+  box-shadow:0 0 0 4px rgba(247,181,0,.13),0 0 0 6px var(--gold);
+}
+.brand b{font-size:21px;letter-spacing:-.35px}
+.brand small{letter-spacing:2.2px;font-size:10px}
+nav.links{gap:30px;font-size:13px;letter-spacing:.2px}
+nav.links a{position:relative;padding:8px 0}
+nav.links a:after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
+  background:var(--gold);transition:right .25s var(--ease-premium)
+}
+nav.links a:hover:after{right:0}
+.top .btn{box-shadow:0 5px 16px rgba(247,181,0,.18)}
+.shopbar{padding:10px 16px;font-size:12px;letter-spacing:.25px}
+.hero{
+  padding:64px 0 72px;
+  background:
+    radial-gradient(ellipse at 80% 12%,rgba(247,181,0,.22),transparent 38%),
+    radial-gradient(ellipse at 8% 100%,rgba(247,181,0,.12),transparent 35%),
+    linear-gradient(135deg,#101010 0%,#1b1b1b 55%,#121212 100%);
+}
+.hero:before{
+  content:"";position:absolute;width:440px;height:440px;border-radius:50%;
+  border:1px solid rgba(247,181,0,.13);right:-180px;top:8%;
+  box-shadow:0 0 0 34px rgba(247,181,0,.025),0 0 0 72px rgba(247,181,0,.02);
+  pointer-events:none
+}
+.hero .wrap{gap:42px}
+.hero .badge.loc{padding:9px 15px;min-height:42px;font-size:12px;letter-spacing:.25px}
+.hero h1{
+  max-width:700px;font-size:clamp(42px,6.5vw,76px);
+  letter-spacing:-1.8px;line-height:.99;margin:22px 0 18px
+}
+.hero h1 span{display:inline-block;text-shadow:0 8px 30px rgba(247,181,0,.14)}
+.hero p.lead{max-width:570px;line-height:1.8;color:#dedede;font-size:clamp(15px,1.5vw,17px)}
+.cta-row{gap:12px;margin-top:30px}
+.btn{min-height:46px;letter-spacing:.1px}
+.btn-lg{min-height:54px;padding:16px 25px}
+.btn-gold{box-shadow:0 10px 24px rgba(247,181,0,.2)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(247,181,0,.28)}
+.btn-ghost{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.035)}
+.mini-facts{gap:12px 22px;margin-top:30px;font-size:12px}
+.mini-facts div{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);padding:8px 11px;border-radius:999px}
+.fav{
+  border-radius:26px;padding:25px;
+  background:linear-gradient(145deg,rgba(45,45,45,.98),rgba(24,24,24,.98));
+  border:1px solid rgba(247,181,0,.42);
+  box-shadow:0 28px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06)
+}
+.fav h3{font-size:25px;letter-spacing:-.4px}
+.fav h3 small{background:rgba(247,181,0,.12);border:1px solid rgba(247,181,0,.25);padding:6px 10px;border-radius:999px;color:var(--gold-2)}
+.fav-list{gap:11px;margin-top:18px}
+.fav-item{padding:14px 15px;border:1px solid rgba(255,255,255,.07);transition:transform .2s,border-color .2s,background .2s}
+.fav-item:hover{transform:translateY(-2px);border-color:rgba(247,181,0,.45);background:rgba(255,255,255,.08)}
+.fav-item b{font-size:14px}
+.fav-item span{display:block;margin-top:3px}
+.fav-item .btn{min-height:38px;border-radius:999px}
+.marquee{
+  background:var(--gold);color:var(--ink);overflow:hidden;
+  border-block:1px solid rgba(18,18,18,.14);padding:13px 0
+}
+.mq{gap:42px;align-items:center}
+.mq span{font-weight:700;font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+section{padding:78px 0}
+.eyebrow{font-size:11px;letter-spacing:2.5px}
+h2.title{font-size:clamp(34px,4.5vw,48px);letter-spacing:-1px;margin:8px 0 12px}
+.sub{font-size:14px;line-height:1.8}
+#how{background:linear-gradient(180deg,var(--cream),#fff4d1)}
+.steps{gap:14px;margin-top:34px}
+.step{
+  min-height:164px;border:1px solid rgba(185,131,0,.18);border-radius:20px;
+  padding:23px;background:rgba(255,255,255,.88);
+  box-shadow:0 8px 24px rgba(18,18,18,.035);
+  transition:transform .25s var(--ease-premium),box-shadow .25s,border-color .25s
+}
+.step:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(18,18,18,.08);border-color:var(--gold)}
+.step .n{width:42px;height:42px;font-size:15px;box-shadow:0 5px 14px rgba(18,18,18,.12)}
+.step b{font-size:15px;margin:4px 0 5px}
+.step p{line-height:1.7}
+#menu{background:#fff;border-block:1px solid var(--line)}
+#menu .sub{max-width:650px}
+.tabs{
+  top:72px;margin-top:26px;padding:13px 0;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(234,223,185,.8)
+}
+.tabs .row{gap:10px}
+.tab{padding:11px 19px;border-radius:999px;border:1px solid #ded5bd;font-size:12px;letter-spacing:.1px;transition:all .2s}
+.tab:hover{border-color:var(--gold);background:var(--gold-soft)}
+.tab.on{background:var(--ink);color:var(--gold);border-color:var(--ink);box-shadow:0 6px 16px rgba(18,18,18,.14)}
+.cat{margin-top:38px}
+.cat-head{padding:19px 22px;border-radius:18px 18px 0 0}
+.cat-head .em{width:48px;height:48px;display:grid;place-items:center;background:rgba(247,181,0,.12);border:1px solid rgba(247,181,0,.25);border-radius:15px}
+.cat-head h3{font-size:25px}
+.cat-head p{margin-top:3px}
+.items{border-radius:0 0 18px 18px;box-shadow:0 10px 26px rgba(18,18,18,.035)}
+.item{padding:20px 22px;transition:background .2s}
+.item:hover{background:#fffdf7}
+.item h4{font-size:15px;letter-spacing:.05px}
+.opts{gap:10px}
+.opt{border-radius:14px;min-height:62px;padding:11px 12px;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:var(--gold-d);transform:translateY(-1px)}
+.opt.has{box-shadow:inset 0 0 0 1px rgba(247,181,0,.14)}
+.opt .l{font-size:10px;letter-spacing:1px}
+.opt .p{font-size:19px}
+.add{border-radius:999px;padding:9px 16px;min-width:58px;transition:transform .15s,background .15s}
+.add:hover{background:var(--gold);color:var(--ink)}
+.stepper{border-radius:999px}
+.stepper button{width:34px;height:36px}
+.stepper span{font-size:13px}
+#find{background:linear-gradient(180deg,#fff4d1 0%,var(--cream) 100%)}
+.find{gap:18px;margin-top:30px}
+.card{padding:27px;border-radius:22px;box-shadow:0 12px 30px rgba(18,18,18,.055);border-color:rgba(185,131,0,.18)}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{line-height:1.8}
+.addr{font-size:14px;line-height:1.9}
+.card.dark{background:linear-gradient(145deg,#242424,#111);box-shadow:0 16px 34px rgba(18,18,18,.16)}
+.contact{border-radius:16px;padding:13px 14px;transition:transform .2s,background .2s,border-color .2s}
+.contact:hover{transform:translateX(3px);border-color:rgba(247,181,0,.42)}
+.contact .ic{border-radius:13px;box-shadow:0 5px 12px rgba(247,181,0,.18)}
+footer{padding:42px 0 110px;border-top-width:4px;line-height:2}
+footer b{font-size:25px;letter-spacing:-.3px}
+.floaters{right:18px;bottom:calc(112px + env(safe-area-inset-bottom));gap:12px;opacity:1!important;pointer-events:auto!important}
+.fl{width:54px;height:54px;box-shadow:0 9px 24px rgba(0,0,0,.24);transition:transform .2s}
+.fl:hover{transform:translateY(-3px) scale(1.04)}
+.cartbar{padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(255,248,227,1) 65%,rgba(255,248,227,0))}
+.cartbar-in{max-width:760px;padding:11px 12px 11px 20px;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.cartbar b{font-size:18px}
+.cartbar .btn{min-height:44px}
+.overlay{z-index:100}
+.sheet{box-shadow:0 -16px 60px rgba(0,0,0,.24)}
+.sheet-head{padding:18px 22px}
+.sheet-body{padding:20px 22px calc(26px + env(safe-area-inset-bottom))}
+.notice{line-height:1.65;border-radius:14px}
+.field input,.field select,.field textarea{border-radius:13px;min-height:48px}
+.field textarea{min-height:84px}
+.qrbox{box-shadow:0 8px 22px rgba(18,18,18,.07)}
+.token{box-shadow:0 10px 28px rgba(18,18,18,.08)}
+.toast{box-shadow:0 8px 28px rgba(0,0,0,.2)}
+/* small editorial details */
+.hero .lead b{color:var(--gold-2)}
+#menu .eyebrow,#find .eyebrow{color:var(--gold-d)}
+::selection{background:var(--gold);color:var(--ink)}
+@media(min-width:860px){
+  .hero{padding:82px 0 88px}
+  .hero .wrap{grid-template-columns:1.12fr .88fr}
+  .fav{max-width:470px;margin-left:auto;width:100%}
+}
+@media(max-width:859px){
+  .hero{padding:48px 0 54px}
+  .hero .wrap{gap:30px}
+  .fav{max-width:620px}
+}
+.floaters.inhero,.floaters.away{opacity:1!important;pointer-events:auto!important}
+@media(max-width:600px){
+  .wrap{width:min(100% - 28px,1180px)}
+  .top .wrap{height:64px}
+  .brand{gap:9px}
+  .brand .logo{width:38px;height:38px;font-size:20px}
+  .brand b{font-size:15px}
+  .brand small{font-size:9px;letter-spacing:1.8px}
+  .top .btn{font-size:12px;padding:8px 11px;min-height:38px}
+  .hero{padding:38px 0 42px}
+  .hero h1{font-size:clamp(39px,11vw,54px);letter-spacing:-1.2px;margin:18px 0 13px}
+  .hero p.lead{font-size:14px;line-height:1.75}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
+  .cta-row .btn:first-child{grid-column:1/-1}
+  .cta-row .btn{width:100%;font-size:13px;padding:12px 10px}
+  .mini-facts{gap:8px;margin-top:22px}
+  .mini-facts div{font-size:10px;padding:7px 9px}
+  .fav{padding:18px;border-radius:20px}
+  .fav h3{font-size:21px}
+  .fav h3 small{font-size:10px;padding:5px 8px}
+  section{padding:58px 0}
+  .steps{margin-top:24px}
+  .step{min-height:0;padding:17px}
+  .tabs{top:64px}
+  .tab{padding:10px 14px;font-size:11px}
+  .cat{margin-top:28px}
+  .cat-head{padding:15px}
+  .cat-head h3{font-size:21px}
+  .cat-head .em{width:42px;height:42px;font-size:25px}
+  .item{padding:16px 14px;gap:10px}
+  .opts{gap:8px}
+  .opt{padding:9px;min-height:58px}
+  .opt .p{font-size:17px}
+  .add{padding:8px 12px;min-width:50px;font-size:12px}
+  .find{gap:14px}
+  .card{padding:20px}
+  .floaters{right:12px;bottom:calc(104px + env(safe-area-inset-bottom))}
+  .fl{width:48px;height:48px}
+  .cartbar-in{padding:9px 9px 9px 14px}
+  .cartbar b{font-size:16px}
+  .cartbar small{font-size:10px}
+  .cartbar .btn{font-size:12px;padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+.hero-kicker{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-note{font-size:10px;letter-spacing:2px;color:var(--gold-2);font-weight:700}
+.promise{padding:22px 0;background:#fff;border-bottom:1px solid var(--line)}
+.promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.promise-item{display:flex;align-items:center;gap:12px;min-width:0}
+.promise-item>span{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--gold-soft);border:1px solid rgba(247,181,0,.25);border-radius:13px;font-size:20px}
+.promise-item b{display:block;font-size:12px}
+.promise-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+@media(max-width:760px){.promise-grid{grid-template-columns:repeat(2,1fr);gap:17px 12px}.promise-item>span{width:38px;height:38px}}
+@media(max-width:380px){.hero-note{font-size:9px}.promise-item{gap:8px}.promise-item small{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -319,11 +554,11 @@ footer{background:linear-gradient(180deg,#1c1c1c,#0b0b0b)}
 <div class="deco" aria-hidden="true"><span style="--x:80%;--y:80%;--d:0s">🥟</span><span style="--x:88%;--y:58%;--d:1.2s">☕</span><span style="--x:66%;--y:5%;--d:2.4s">🍵</span><span style="--x:93%;--y:22%;--d:.8s">🥟</span></div>
   <div class="wrap">
     <div>
-      <a class="badge loc" href="#find">📍 Nehru Nagar, Ghaziabad <b>Directions ›</b></a>
+      <div class="hero-kicker"><a class="badge loc" href="#find">📍 Nehru Nagar, Ghaziabad <b>Directions ›</b></a><span class="hero-note">FRESHLY MADE · BIG ON FLAVOUR</span></div>
       <h1>Garma-garam <span>Momos</span> &amp; Zabardast Coffee</h1>
       <p class="lead">Steam aur Kurkure momos, cold &amp; hot coffee. Phone se order karo, UPI se pay karo, order number lo aur seedha counter se apna order utha lo. <b>No waiting, no tension!</b></p>
       <div class="cta-row">
-        <a class="btn btn-gold btn-lg" href="#menu">🥟 Order Now</a>
+        <a class="btn btn-gold btn-lg" href="#menu">🥟 Explore Menu &amp; Order</a>
         <a class="btn btn-ghost btn-lg" href="tel:+919129459065">📞 Call Now</a>
         <a class="btn btn-ghost btn-lg" id="heroWa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
@@ -341,6 +576,14 @@ footer{background:linear-gradient(180deg,#1c1c1c,#0b0b0b)}
   </div>
 </section>
 
+<section class="promise" aria-label="What to expect">
+  <div class="wrap promise-grid">
+    <div class="promise-item"><span>♨</span><div><b>Hot &amp; fresh</b><small>Made for your craving</small></div></div>
+    <div class="promise-item"><span>🥟</span><div><b>Momos to love</b><small>Steam and Kurkure</small></div></div>
+    <div class="promise-item"><span>☕</span><div><b>Sips &amp; snacks</b><small>Cold coffee, hot coffee and chai</small></div></div>
+    <div class="promise-item"><span>🛍</span><div><b>Easy pickup</b><small>Order ahead, collect at shop</small></div></div>
+  </div>
+</section>
 <div class="marquee" aria-hidden="true"><div class="mq"><span>🥟 Steam Momos</span><span>🍤 Kurkure Momos</span><span>🧋 Cold Coffee</span><span>☕ Hot Coffee</span><span>🍵 Kadak Chai</span><span>📍 Nehru Nagar</span><span>🥟 Steam Momos</span><span>🍤 Kurkure Momos</span><span>🧋 Cold Coffee</span><span>☕ Hot Coffee</span><span>🍵 Kadak Chai</span><span>📍 Nehru Nagar</span></div></div>
 
 <section id="how">
@@ -405,8 +648,8 @@ footer{background:linear-gradient(180deg,#1c1c1c,#0b0b0b)}
 </footer>
 
 <div class="floaters">
-  <a class="fl help" href="tel:+919129459065" aria-label="Help, call karo"><em>Help? Call karo</em>🛟</a>
-  <a class="fl wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><em>WhatsApp</em>💬</a>
+  <a class="fl help" href="tel:+919129459065" aria-label="Call Jeeja Saala Momos"><em>Call us</em><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.59a1 1 0 01-.25 1.01z"/></svg></a>
+  <a class="fl wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Jeeja Saala Momos"><em>WhatsApp</em><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0012.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.16 1.6 5.97L.12 24l6.3-1.65a11.9 11.9 0 005.67 1.45h.01c6.55 0 11.89-5.33 11.89-11.88 0-3.18-1.24-6.17-3.47-8.44zM12.1 21.78a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.46 4.45-9.9 9.91-9.9a9.83 9.83 0 016.99 2.9 9.83 9.83 0 012.9 7c0 5.45-4.44 9.9-9.89 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
 </div>
 
 <div class="cartbar empty" id="cartbar">
@@ -654,7 +897,6 @@ function spy(){
     $$('.cat').forEach(c=>{ if(c.getBoundingClientRect().top<=line) cur=c; });
     markTab(cur.id.replace('cat-','')); }); },{passive:true});
   ['touchstart','wheel','keydown'].forEach(v=>addEventListener(v,e=>{ if(!(e.target.closest&&e.target.closest('.tabs'))) tabLock=false; },{passive:true}));
-  new IntersectionObserver(es=>es.forEach(en=>$('.floaters').classList.toggle('away',en.isIntersecting)),{rootMargin:'-20% 0px -20% 0px'}).observe($('#menu'));
 }
 
 function glide(el){
@@ -681,9 +923,8 @@ function revealAll(){
 }
 function chrome(){
   const hdr=$('header.top'), prog=$('#prog'); let tk=false;
-  $('.floaters').classList.add('inhero');
   addEventListener('scroll',()=>{ if(tk) return; tk=true; requestAnimationFrame(()=>{ tk=false; const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
-    hdr.classList.toggle('scrolled',y>8); $('.floaters').classList.toggle('inhero',y<$('.hero').offsetHeight*.7); prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')'; }); },{passive:true});
+    hdr.classList.toggle('scrolled',y>8); prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')'; }); },{passive:true});
 }
 /* init */
 updateShop(); buildMenu(); refresh(); showMyOrder(); spy(); revealAll(); chrome(); setInterval(()=>{updateShop();refresh();},30000); setInterval(poll,8000);
