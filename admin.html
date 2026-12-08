@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Jeeja Saala – Owner Panel</title>
+<style>
+:root{--ink:#121212;--card:#1d1d1d;--line:#333;--gold:#F7B500;--mut:#aaa;--g:#2fbf71;--r:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ink);color:#fff;padding-bottom:40px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}[hidden]{display:none!important}
+.wrap{max-width:760px;margin:auto;padding:0 14px}
+header{position:sticky;top:0;z-index:5;background:#000;border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+h1{font-size:17px;color:var(--gold)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);margin-right:6px}.dot.off{background:var(--r)}
+.tabs{display:flex;gap:8px;margin:14px 0}.tab{flex:1;padding:12px;border-radius:12px;background:var(--card);font-weight:700;border:1.5px solid var(--line)}.tab.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.login{max-width:340px;margin:18vh auto;text-align:center;padding:0 14px}.login input{width:100%;font-size:22px;text-align:center;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:#fff;margin:14px 0;letter-spacing:6px}
+.btn{padding:12px 16px;border-radius:12px;font-weight:700;background:var(--gold);color:#000}.btn.g{background:var(--g)}.btn.d{background:#333;color:#fff}.btn.r{background:none;color:var(--r);border:1.5px solid var(--r)}
+.o{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.o.first{border-color:var(--gold);box-shadow:0 0 0 2px rgba(247,181,0,.25)}
+.o .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.no{font-size:42px;font-weight:900;color:var(--gold);line-height:1}
+.tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#333}.tag.nx{background:var(--gold);color:#000}.tag.pr{background:#3b82f6}.tag.rd{background:var(--g);color:#000}
+.who{color:var(--mut);font-size:13px;margin:4px 0 8px}.ln{display:flex;justify-content:space-between;padding:4px 0;font-size:16px;border-top:1px dashed var(--line)}
+.warn{margin:8px 0;padding:8px 10px;border-radius:10px;font-size:13px;background:#3a2c00;color:#ffd666}.ok{background:#0e3320;color:#9ef0c1}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts .btn{flex:1;min-width:120px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.st{background:var(--card);border-radius:14px;padding:12px;text-align:center}.st b{display:block;font-size:22px;color:var(--gold)}.st small{color:var(--mut)}
+h2{font-size:15px;margin:20px 0 8px;color:var(--gold)}.row{display:grid;grid-template-columns:1fr 54px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}.bar{height:8px;border-radius:9px;background:var(--gold);min-width:2px}.row small{color:var(--mut);display:block}
+select{font:inherit;padding:10px;border-radius:10px;background:var(--card);color:#fff;border:1.5px solid var(--line)}
+.empty{text-align:center;color:var(--mut);padding:30px 0}details{margin-top:14px}summary{cursor:pointer;color:var(--mut)}
+</style></head><body>
+<div class="login" id="login"><h1 style="font-size:24px">🥟 Owner Panel</h1><p style="color:var(--mut);margin-top:6px">Jeeja Saala Momos</p>
+<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN"><button class="btn" id="go" style="width:100%">Login</button><p id="lerr" style="color:var(--r);margin-top:10px"></p></div>
+<div id="app" hidden>
+<header><div class="wrap"><h1>🥟 Orders <span id="live" style="font-size:12px;color:var(--mut)"><i class="dot"></i>live</span></h1><div><button class="btn d" id="snd" style="padding:8px 12px">🔔 Sound ON</button> <button class="btn d" id="out" style="padding:8px 12px">Logout</button></div></div></header>
+<div class="wrap">
+<div class="tabs"><button class="tab on" data-v="q">📋 Live Queue</button><button class="tab" data-v="h">📊 History</button></div>
+<section id="q"><div id="queue"></div><details><summary id="doneS">Aaj ke complete orders</summary><div id="done" style="margin-top:10px"></div></details></section>
+<section id="h" hidden><div style="display:flex;gap:8px;align-items:center"><select id="days"><option value="1">Aaj</option><option value="7" selected>7 din</option><option value="30">30 din</option><option value="90">90 din</option></select><button class="btn d" id="csv">⬇️ CSV</button></div><div id="stats"></div></section>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);let PIN=sessionStorage.getItem('pin')||'',DATA=null,seen=null,sound=true,timer=null,HIST=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(p,body){const r=await fetch(p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','x-admin-pin':PIN},body:body?JSON.stringify(body):undefined});
+ if(r.status===401||r.status===429){logout(r.status===429?'Bahut galat try, 10 min baad aao':'Galat PIN');throw 0}if(!r.ok)throw new Error(r.status);return r.json()}
+function logout(m){sessionStorage.removeItem('pin');PIN='';clearInterval(timer);$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=m||''}
+function beep(){if(!sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.3,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+const hm=t=>new Date(t+19800000).toISOString().slice(11,16);
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'abhi':m+' min pehle'};
+function card(o,i){const nx={new:['👨‍🍳 Banana shuru','preparing'],preparing:['✅ Ready hai','ready'],ready:['🤝 Customer ko diya','done']}[o.status];
+ const tg={new:'<span class="tag nx">NEW</span>',preparing:'<span class="tag pr">BAN RAHA HAI</span>',ready:'<span class="tag rd">READY</span>'}[o.status]||`<span class="tag">${esc(o.status)}</span>`;
+ return `<div class="o ${i===0&&o.status!=='done'&&o.status!=='cancelled'?'first':''}" data-no="${o.no}" data-date="${o.date}"><div class="top"><div class="no">${o.no}</div><div style="text-align:right">${tg}<div class="who">#${i+1} line · ${hm(o.ts)} · ${ago(o.ts)}</div></div></div>
+ <div class="who"><b style="color:#fff">${esc(o.name)}</b>${o.phone?' · '+esc(o.phone):''} · aayega: ${esc(o.eta)}</div>
+ ${o.lines.map(l=>`<div class="ln"><span>${esc(l.line)} <small style="color:var(--mut)">(${esc(l.label)})</small> × <b>${l.qty}</b></span><span>₹${l.qty*l.price}</span></div>`).join('')}
+ <div class="ln" style="font-weight:800;font-size:18px"><span>Total</span><span>₹${o.total}</span></div>${o.note?`<div class="warn">📝 ${esc(o.note)}</div>`:''}
+ <div class="warn ${o.paid?'ok':''}">${o.paid?'✅ Payment mil gaya':'💰 PhonePe mein check karo: ₹'+o.total+' · UTR '+esc(o.utr)}</div>
+ <div class="acts">${o.paid?'':'<button class="btn g" data-a="paid">💰 Payment mila</button>'}${nx?`<button class="btn" data-a="${nx[1]}">${nx[0]}</button>`:''}${o.status!=='done'&&o.status!=='cancelled'?'<button class="btn r" data-a="cancelled">Cancel</button>':''}</div></div>`}
+function renderQ(){const all=DATA.orders.filter(o=>o.date===DATA.today),act=all.filter(o=>['new','preparing','ready'].includes(o.status)),dn=all.filter(o=>!['new','preparing','ready'].includes(o.status)).reverse();
+ $('#queue').innerHTML=act.length?act.map(card).join(''):'<div class="empty">Koi pending order nahi 🙂</div>';
+ $('#done').innerHTML=dn.map(o=>card(o,0).replace('first','')).join('')||'<div class="empty">Abhi kuch nahi</div>';
+ $('#doneS').textContent=`Aaj ke complete orders (${dn.length})`;document.title=(act.length?`(${act.length}) `:'')+'Jeeja Saala – Owner Panel'}
+async function load(){try{DATA=await api('/api/orders?days=1');$('#live .dot').classList.remove('off');
+ const ids=new Set(DATA.orders.filter(o=>o.status==='new').map(o=>o.date+o.no));if(seen&&[...ids].some(x=>!seen.has(x)))beep();seen=ids;renderQ()}catch(e){if(e!==0)$('#live .dot').classList.add('off')}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.o'),a=b.dataset.a;
+ if(a==='cancelled'&&!confirm('Order '+c.dataset.no+' cancel karein?'))return;b.disabled=true;
+ try{await api('/api/status',a==='paid'?{date:c.dataset.date,no:c.dataset.no,paid:true}:{date:c.dataset.date,no:c.dataset.no,status:a});await load()}catch(x){b.disabled=false}});
+async function hist(){const d=$('#days').value;try{HIST=await api('/api/orders?days='+d)}catch(e){return}
+ const ok=HIST.orders.filter(o=>o.status!=='cancelled'),rev=ok.reduce((a,o)=>a+o.total,0),S={};
+ HIST.menu.forEach(m=>S[m.key]={n:m.line+' ('+m.label+')',q:0,r:0});
+ ok.forEach(o=>o.lines.forEach(l=>{const s=S[l.id+'|'+l.label];if(s){s.q+=l.qty;s.r+=l.qty*l.price}}));
+ const L=Object.values(S).sort((a,b)=>b.q-a.q),mx=Math.max(1,L[0].q),bars=(arr,k)=>arr.map(s=>`<div class="row"><div>${esc(s.n)}<small>₹${s.r}</small><div class="bar" style="width:${s.q/mx*100}%"></div></div><b>${s.q}</b></div>`).join('');
+ const H={};ok.forEach(o=>{const h=new Date(o.ts+19800000).getUTCHours();H[h]=(H[h]||0)+1});const hk=Object.keys(H).sort((a,b)=>a-b),hm_=Math.max(1,...Object.values(H));
+ const D={};ok.forEach(o=>{D[o.date]=D[o.date]||{n:0,r:0};D[o.date].n++;D[o.date].r+=o.total});
+ $('#stats').innerHTML=`<div class="cards"><div class="st"><b>${ok.length}</b><small>Orders</small></div><div class="st"><b>₹${rev}</b><small>Sale</small></div><div class="st"><b>₹${ok.length?Math.round(rev/ok.length):0}</b><small>Avg order</small></div></div>
+ ${ok.length?'':'<div class="empty">Is period mein koi order nahi</div>'}<h2>🏆 Sabse zyada bika</h2>${bars(L.slice(0,5))}<h2>🐢 Sabse kam bika</h2>${bars(L.slice(-5).reverse())}
+ <h2>⏰ Busy time (order count)</h2>${hk.map(h=>`<div class="row"><div>${h%12||12} ${h<12?'AM':'PM'}<div class="bar" style="width:${H[h]/hm_*100}%"></div></div><b>${H[h]}</b></div>`).join('')||'<div class="empty">—</div>'}
+ <h2>📅 Din ke hisaab se</h2>${Object.keys(D).sort().reverse().map(k=>`<div class="row"><div>${k}</div><b style="width:auto">${D[k].n} · ₹${D[k].r}</b></div>`).join('')||'<div class="empty">—</div>'}`}
+$('#csv').onclick=()=>{if(!HIST)return;const q=s=>'"'+String(s).replace(/"/g,'""')+'"',rows=[['Date','Order','Time','Name','Items','Total','UTR','Paid','Status']];
+ HIST.orders.forEach(o=>rows.push([o.date,o.no,hm(o.ts),o.name,o.lines.map(l=>l.qty+'x '+l.line+' '+l.label).join('; '),o.total,"'"+o.utr,o.paid?'yes':'no',o.status]));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='orders.csv';a.click()};
+$('#days').onchange=hist;
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#q').hidden=t.dataset.v!=='q';$('#h').hidden=t.dataset.v!=='h';if(t.dataset.v==='h')hist()});
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent=sound?'🔔 Sound ON':'🔕 Sound OFF';if(sound)beep()};
+$('#out').onclick=()=>logout('');
+async function start(){$('#login').hidden=true;$('#app').hidden=false;await load();clearInterval(timer);timer=setInterval(load,6000)}
+$('#go').onclick=async()=>{PIN=$('#pin').value.trim();if(!PIN)return;try{await api('/api/orders?days=1');sessionStorage.setItem('pin',PIN);start()}catch(e){if(e!==0)$('#lerr').textContent='Server connect nahi hua'}};
+$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+if(PIN){api('/api/orders?days=1').then(start).catch(()=>{})}
+</script></body></html>
