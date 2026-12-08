@@ -32,13 +32,28 @@ function shop() {
     'Aaj ke orders band ho gaye (last order 9:45 PM). Shop kal shaam 4 baje se open.'};
 }
 
-/* ---- Redis (Upstash REST) ---- */
+/* ---- Redis: Upstash REST, or any normal Redis URL (e.g. Redis Cloud) ---- */
+const RURL = process.env.REDIS_URL || process.env.REDISCLOUD_URL;
+let client = null, connecting = null;
+async function tcp() {
+  if (client && client.isOpen) return client;
+  client = null;
+  if (!connecting) {
+    const c = require('redis').createClient({url: RURL, socket: {connectTimeout: 8000, reconnectStrategy: false}});
+    c.on('error', () => {});
+    connecting = c.connect().then(() => { client = c; connecting = null; return c; }).catch(e => { connecting = null; throw e; });
+  }
+  return connecting;
+}
+const flat = r => r instanceof Map ? [...r].flat() : (r && !Array.isArray(r) && typeof r === 'object') ? Object.entries(r).flat() : r;
 async function redis(...cmd) {
+  if (!(URL_ && TOK) && RURL) { const c = await tcp(); return flat(await c.sendCommand(cmd.map(String))); }
   if (!URL_ || !TOK) throw new Error('Database not connected');
   const r = await fetch(URL_, {method: 'POST', headers: {Authorization: 'Bearer ' + TOK}, body: JSON.stringify(cmd)});
   const j = await r.json(); if (j.error) throw new Error(j.error); return j.result;
 }
 async function redisMulti(cmds) {
+  if (!(URL_ && TOK) && RURL) return Promise.all(cmds.map(c => redis(...c)));
   const r = await fetch(URL_ + '/pipeline', {method: 'POST', headers: {Authorization: 'Bearer ' + TOK}, body: JSON.stringify(cmds)});
   const j = await r.json(); return j.map(x => { if (x.error) throw new Error(x.error); return x.result; });
 }
