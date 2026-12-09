@@ -290,7 +290,14 @@ footer b{font-family:var(--display);color:var(--gold);font-size:24px;display:blo
 .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--ink);color:var(--gold);border-bottom:2.5px solid var(--gold)}
 .sheet-head h3{font-family:var(--display);font-size:21px}
 .x{width:36px;height:36px;border-radius:50%;background:var(--ink-3);color:#fff;font-size:16px}
-.sheet-body{padding:18px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sheet-body{padding:18px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;min-width:0;overflow-wrap:anywhere}
+.sheet,.sheet-body{max-width:100%}
+.sheet-body *{max-width:100%}
+.stack>*,.line>div,.token .row>span{min-width:0}
+.qrbox img{height:auto;object-fit:contain}
+.upi-id code{min-width:0;overflow-wrap:anywhere}
+.upi-id button,.line .stepper,.line .amt{flex:none}
+.overlay{overscroll-behavior:contain;touch-action:pan-y}
 @media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:24px}}
 
 .line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
@@ -624,8 +631,8 @@ function refresh(){
 
 /* ============ SHEET ============ */
 let sheetStep = null;
-function openSheet(title){ $('#sheetTitle').textContent=title; $('#overlay').hidden=false; document.body.style.overflow='hidden'; }
-function closeSheet(){ $('#overlay').hidden=true; document.body.style.overflow=''; sheetStep=null; }
+function openSheet(title){ $('#sheetTitle').textContent=title; $('#overlay').hidden=false; document.body.style.overflow='hidden'; document.documentElement.style.overflow='hidden'; $('.sheet-body').scrollTop=0; }
+function closeSheet(){ $('#overlay').hidden=true; document.body.style.overflow=''; document.documentElement.style.overflow=''; sheetStep=null; }
 
 function openReview(){
   if(!SHOP.open){ toast(SHOP.short); return; }
@@ -679,7 +686,7 @@ function renderPay(){
       <a class="btn btn-gold btn-block" download="jeeja-saala-qr.png" href="${CFG.qrData}">⬇️ QR save karo</a>
       <div class="upi-id"><code id="upiTxt">${CFG.upi}</code><button type="button" id="copyUpi">Copy</button></div>
       <p style="font-size:13px;color:var(--muted);text-align:center">Pay karte waqt <b>amount ${rupee(order.total)}</b> daalna. Payment ke baad UTR daalo aur order confirm karo. Order number turant mil jayega.</p>
-      <div class="field" style="margin:0"><label for="fUtr">UTR / UPI Ref No. (12 digit) *</label><input id="fUtr" inputmode="numeric" maxlength="12" placeholder="Payment receipt mein milega"><div class="err" id="utrErr" role="alert"></div></div>
+      <div class="field" style="margin:0"><label for="fUtr">UTR / UPI Ref No. (12 digit) *</label><input id="fUtr" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="12" oninput="this.value=this.value.replace(/\D/g,'')" placeholder="Payment receipt mein milega"><div class="err" id="utrErr" role="alert"></div></div>
       <button class="btn btn-dark btn-lg btn-block" id="paidBtn" type="button">✅ Order confirm karo</button>
       <button class="btn btn-block" id="backBtn" type="button" style="color:var(--muted);font-size:14px">← Order edit karo</button>
     </div>`;
