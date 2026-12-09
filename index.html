@@ -323,6 +323,10 @@ footer b{font-family:var(--display);color:var(--gold);font-size:24px;display:blo
 .upi-id code{font-size:15px;font-weight:600;word-break:break-all}
 .upi-id button{background:var(--ink);color:var(--gold);padding:7px 14px;border-radius:10px;font-size:13px;font-weight:600}
 .stack{display:grid;gap:10px}
+.hist{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.hist .hn{font-family:var(--display);font-size:28px;font-weight:800;line-height:1}
+.hist small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.hist .hs{font-size:11.5px;font-weight:700;background:var(--ink);color:var(--gold);padding:4px 10px;border-radius:999px;white-space:nowrap}
 .token{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden;text-align:center}
 .token .th{background:var(--gold);padding:9px;font-weight:700;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase}
 .token .no{font-family:var(--display);font-size:clamp(44px,13vw,64px);font-weight:800;line-height:1.1;margin:10px 0 2px;letter-spacing:2px}
@@ -592,7 +596,7 @@ function updateShop(){
 const STMAP={new:'⏳ Order shop ko mil gaya. Payment verify ho raha hai.',preparing:'👨‍🍳 Aapka order ban raha hai!',ready:'✅ Order READY hai! Counter pe order number dikhao.',done:'🎉 Order le liya gaya. Dobara aana!',cancelled:'❌ Order cancel ho gaya. Help ke liye call karo.'};
 async function poll(){
   if(document.hidden) return;
-  const el=document.getElementById('stLine'), o=store.get('js_last'); if(!el||!o||!o.date) return;
+  const el=document.getElementById('stLine'), o=window.curOrder||store.get('js_last'); if(!el||!o||!o.date) return;
   try{ const r=await fetch('/api/order?date='+o.date+'&no='+o.no); if(r.ok){ const j=await r.json(); if(STMAP[j.status]) el.textContent=STMAP[j.status]; } }catch(e){}
 }
 
@@ -696,7 +700,7 @@ function orderText(o){
   return `🥟 *New Order – ${CFG.name}*\nOrder No: *${o.no}*\nNaam: ${o.name}${o.phone?'\nMobile: '+o.phone:''}\n\n${L}\n\n*Total: ₹${o.total}*\nUTR: ${o.utr}\n⚠️ Payment PhonePe mein check karein, phir order prepare karein. Customer lene aayega.\nAane ka time: ${o.eta}${o.note?'\nNote: '+o.note:''}`;
 }
 function renderToken(o){
-  sheetStep='token'; $('#sheetTitle').textContent='Order Confirmed 🎉';
+  sheetStep='token'; $('#sheetTitle').textContent='Order Confirmed 🎉'; window.curOrder=o; setTimeout(poll,300);
   const when=new Date(o.ts).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   $('#sheetBody').innerHTML = `
     <div class="token">
@@ -712,24 +716,33 @@ function renderToken(o){
       <a class="btn btn-wa btn-lg btn-block" target="_blank" rel="noopener" href="${waLink(orderText(o))}">💬 WhatsApp pe bhi bhejo (optional)</a>
       <small style="text-align:center;color:var(--muted)">Order shop ko already mil chuka hai. Chaho to WhatsApp pe bhi bata do.</small>
       <a class="btn btn-dark btn-block" href="tel:+${CFG.phone}">🛟 Help chahiye? Call karo</a>
+      ${(store.get('js_hist')||[]).length>1?'<button class="btn btn-block" id="myList" type="button" style="color:var(--ink);border:1.5px solid var(--ink)">📋 Meri saari orders</button>':''}
       <button class="btn btn-block" id="newOrder" type="button" style="color:var(--muted)">+ Naya order</button>
     </div>`;
 }
 async function confirmPaid(){
   const utr=$('#fUtr').value.replace(/\s/g,''), err=$('#utrErr'), btn=$('#paidBtn');
   if(!/^\d{12}$/.test(utr) || /^(\d)\1{11}$/.test(utr)){ err.textContent='Sahi 12 digit UTR number daalo.'; $('#fUtr').focus(); return; }
-  err.textContent=''; btn.disabled=true; btn.textContent='Order bhej rahe hain...';
+  err.textContent=''; btn.disabled=true; btn.textContent='Order bhej rahe hain...'; var slow=setTimeout(()=>{ btn.textContent='Bas thoda aur… order confirm ho raha hai'; },2500);
   try{
     const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:order.name,phone:order.phone,eta:order.eta,note:order.note,utr,items:order.lines.map(l=>({id:l.id,label:l.label,qty:l.qty}))})});
-    const j=await r.json().catch(()=>({}));
+    clearTimeout(slow); const j=await r.json().catch(()=>({}));
     if(!r.ok){ err.textContent=j.message||'Order nahi gaya. Dobara try karo ya shop ko call karo.'; btn.disabled=false; btn.textContent='✅ Order confirm karo'; return; }
-    order.no=j.no; order.date=j.date; order.total=j.total; order.utr=utr; order.ts=j.ts; order.paid=true; store.set('js_last',order);
+    order.no=j.no; order.date=j.date; order.total=j.total; order.utr=utr; order.ts=j.ts; order.paid=true; store.set('js_last',order); store.set('js_hist',[order].concat(store.get('js_hist')||[]).slice(0,15));
     Object.keys(cart).forEach(k=>{ delete cart[k]; updateOptNode(k); });
     refresh(); showMyOrder(); renderToken(order);
-  }catch(e){ err.textContent='Internet check karo aur dobara try karo.'; btn.disabled=false; btn.textContent='✅ Order confirm karo'; }
+  }catch(e){ clearTimeout(slow); err.textContent='Internet check karo aur dobara try karo.'; btn.disabled=false; btn.textContent='✅ Order confirm karo'; }
+}
+const SHORT={new:'⏳ Verify ho raha',preparing:'👨‍🍳 Ban raha hai',ready:'✅ Ready',done:'🎉 Le liya',cancelled:'❌ Cancel'};
+function openMyOrders(){
+  let H=store.get('js_hist')||[]; const last=store.get('js_last'); if(!H.length&&last) H=[last];
+  sheetStep='list'; if($('#overlay').hidden) openSheet('Meri Orders'); else $('#sheetTitle').textContent='Meri Orders';
+  window.curOrder=null;
+  $('#sheetBody').innerHTML = H.length ? H.map((o,i)=>`<button class="hist" type="button" data-hist="${i}"><div><div class="hn">${o.no}</div><small>${new Date(o.ts).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})} · ₹${o.total} · ${o.lines.reduce((a,l)=>a+l.qty,0)} items</small></div><span class="hs" id="hs-${i}">…</span></button>`).join('') : '<div class="empty-msg">Abhi koi order nahi.</div>';
+  H.slice(0,8).forEach((o,i)=>{ if(!o.date) return; fetch('/api/order?date='+o.date+'&no='+o.no).then(r=>r.ok?r.json():null).then(j=>{ const el=document.getElementById('hs-'+i); if(el&&j&&SHORT[j.status]) el.textContent=SHORT[j.status]; }).catch(()=>{}); });
 }
 function showMyOrder(){
-  const o=store.get('js_last'); const ok=o && (Date.now()-o.ts)<8*3600*1000;
+  const o=store.get('js_last'); const ok=o && (Date.now()-o.ts)<24*3600*1000;
   $('#myOrderBtn').classList.toggle('show', !!ok);
 }
 
@@ -746,6 +759,7 @@ document.addEventListener('click', e=>{
     if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
+  const hb=e.target.closest('[data-hist]'); if(hb){ const o=(store.get('js_hist')||[store.get('js_last')])[+hb.dataset.hist]; if(o) renderToken(o); return; }
   if(e.target.closest('[data-close]')){ closeSheet(); return; }
   const id=e.target.id || (e.target.closest('button')||{}).id;
   if(id==='toPay') goPay();
@@ -755,7 +769,7 @@ document.addEventListener('click', e=>{
   else if(id==='copyUpi'){ const v=CFG.upi; (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('UPI ID copy ho gayi ✔')).catch(()=>{ const r=document.createRange(); r.selectNodeContents($('#upiTxt')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('UPI ID select ho gayi, copy kar lo'); }); }
   else if(id==='closeSheet' || e.target===$('#overlay')) closeSheet();
   else if(id==='cbBtn'){ cartTotals().count? openReview() : (location.hash='#menu'); }
-  else if(id==='myOrderBtn'){ const o=store.get('js_last'); if(o){ openSheet('Order Confirmed 🎉'); renderToken(o);} }
+  else if(id==='myOrderBtn' || id==='myList') openMyOrders();
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('#overlay').hidden) closeSheet(); });
 
@@ -798,7 +812,7 @@ function initScrollObservers(){
 }
 
 /* init */
-updateShop(); buildMenu(); refresh(); showMyOrder(); initScrollObservers();
+fetch('/api/order?date=0&no=0').catch(()=>{}); updateShop(); buildMenu(); refresh(); showMyOrder(); initScrollObservers();
 setInterval(()=>{updateShop();refresh();},30000);
 setInterval(poll,8000);
 const wa = waLink(CFG.waGreeting);
